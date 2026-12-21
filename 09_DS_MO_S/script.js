@@ -196,6 +196,75 @@ console.log(weekdays);
   restaurant.orderPizza('mushrooms', 'onion', 'olives', 'spinach');
 
 
+  // use any data type , return nay data type  , short cirscuting
+
+
+
+  console.log( 3 || 'Jonas');
+  console.log('' || 'Jonas');
+  console.log(true || 0);
+  console.log(undefined || null);
+
+
+  // first truthy value 
+
+  console.log(undefined || 0 || '' || 'Hello' || 23 || null);
+
+  // restaurant.numGuests = 23;
+  // const guests1 = restaurant.numGuests ? restaurant.numGuests : 10;
+  // console.log(guests1);
+
+  // const guests2 = restaurant.numGuests || 10;
+
+
+  // --------AND ---------
+
+
+  console.log(0 && 'Jonas');
+  console.log(7 && 'Jonas');
+  console.log('Hello' && 23 && null && 'jonas');
+
+
+  if( restaurant.orderPizza) {
+    restaurant.orderPizza('mushrooms', 'spinach');
+  }
+
+  restaurant.orderPizza && restaurant.orderPizza('mushrooms', 'spinach');
+    
+
+  restaurant.numGuests = 0;
+  const guests = restaurant.numGuests || 10;
+  console.log(guests);
+
+  // works with the idea of the nullish value  nullish values are the null or ' ' 
+
+  const guestCorrect = restaurant.numGuests ?? 10;
+
+
+  const rest1 = {
+     name: 'Capri',
+     numGuests: 20,
+  };
+  const rest2 = {
+    name: 'La Piazza',
+    owner: 'Giovanni Rossi',
+  };
+
+  // OR assignment operator
+  // rest1.numGuests = rest1.numGuests || 10;
+  // rest2.numGuests = rest2.numGuests || 10;
+
+  rest1.numGuests ||= 10;
+  rest2.numGuests ||= 10;
+
+  console.log(rest1);
+  console.log(rest2);
+
+
+
+
+
+
 
 
  
