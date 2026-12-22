@@ -215,21 +215,31 @@ for (const [key , value]  of gameEvents) {
 // document.body.append(document.createElement('button'));
 
 
+console.log(document.getElementById('click'));
+console.log(document.querySelector('#input'));
+console.log(document.querySelectorAll('*'));
+console.log(document.getElementById('heading'));
 
-document.querySelector('button').addEventListener('click', function () {
-  const text = document.querySelector('textarea').value;
-  const rows = text.split('\n');
 
-  for (const [i, row] of rows.entries()) {
-    const [first, second] = row.toLowerCase().trim().split('_');
+console.log(document.URL);
+console.log(document.body);
+console.log(document.querySelector('*'));
 
-    const output = `${first}${second.replace(
-      second[0],
-      second[0].toUpperCase()
-    )}`;
-    console.log(`${output.padEnd(20)}${'✅'.repeat(i + 1)}`);
-  }
-});
+
+// document.querySelector('button').addEventListener('click', function () {
+//   const text = document.querySelector('textarea').value;
+//   const rows = text.split('\n');
+
+//   for (const [i, row] of rows.entries()) {
+//     const [first, second] = row.toLowerCase().trim().split('_');
+
+//     const output = `${first}${second.replace(
+//       second[0],
+//       second[0].toUpperCase()
+//     )}`;
+//     console.log(`${output.padEnd(20)}${'✅'.repeat(i + 1)}`);
+//   }
+// });
 
 // Write a program that receives a list of variable names written in underscore_case and convert them to camelCase.
 
