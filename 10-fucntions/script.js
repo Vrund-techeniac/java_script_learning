@@ -1,10 +1,15 @@
-'use strict';
+ 'use strict';
 
 const bookings = [];
 
 
-const createBooking = function(flightNum , numPassengers , price) {
-    const booking = {
+const createBooking = function(flightNum , numPassengers=1 , price = numPassengers *199) {
+  // numPassengers = numPassengers || 1;
+  // price = price || 199;
+    
+
+  
+  const booking = {
        flightNum,
        numPassengers,
        price
@@ -17,6 +22,322 @@ const createBooking = function(flightNum , numPassengers , price) {
 }
 
  createBooking('LH23');
+
+ createBooking('LH23' , 2, 800);
+
+
+ //when we want to skip the default parameter 
+ createBooking('LH23' , undefined , 1000);
+ 
+
+
+
+
+ const flight = "LH234";
+ const jonas = {
+   name : 'jonas Schmedtman',
+   passport : 234451534541545
+
+ };
+
+ // passed as a value for primitive  but for the object we are passing the refrence 
+
+
+
+//  const checkIn = function (flightNum , passenger){
+//    flightNum = 'LH999';
+//    passenger.name= 'Mr.' + passenger.name;
+
+//    if(passenger.passport === 234451534541545){
+//      alert('Checked In')
+//    }
+//    else {
+//      alert('wrong password')
+//    }
+
+
+   
+
+//  }
+
+
+
+
+// checkIn(flight , jonas);
+//    console.log(flight);
+//    console.log(jonas);
+
+   
+
+
+  // const flightnum = flight;
+  // const passanger = jonas;
+
+
+  // const newPassport = function(person){
+  //    person.passport = Math.trunc(Math.random() + 100000000);
+
+  // }
+
+  // newPassport(jonas);
+  // checkIn(flight , jonas);
+
+
+
+  // passing by value and passing by reference  so js does not have the  pass by  the refenrece 
+  // but fro objrct we do pass the reference but that is also a valur means we don pass the reference itslef 
+
+  // higher order function 
+  
+  // fucntion are treated as an value 
+  // fucntion are just aother type of object 
+
+  const add = (a,b) => a+b;
+  
+  const counter = {
+     value: 23,
+     inc: function() {
+       return this.value++;
+     }
+  };
+
+  // const greet = () => console.log('greet');
+  // btnclos.addEvenetListner('click' , greet);
+
+
+  // function have method too 
+
+  // for example bind method 
+
+
+  // higher order fucntion 
+   
+  //  fucntion that receive another function as an argument 
+  // or some fucntion returns a whole new fucntion 
+
+
+
+
+
+
+const aneword = function(str) {
+   return str.replace(/ /g , '').toLowerCase();
+
+}
+
+
+const upperFirstWord   = function(str){
+   const [first  , ...others] = str.split(' ');
+   return [first.toUpperCase() , ...others].join(' ');
+  
+};
+
+const transformer = function (str , fn){
+  console.log(`Original str : ${str}`);
+  console.log(`transformed string: ${fn(str)} `);
+  console.log(` trasformed by a ${fn.name}`);   
+}
+transformer('javascirpt is the best' , upperFirstWord);
+
+transformer('javascirpt is the best' , aneword);
+
+const high5 = function() {
+   console.log('high');
+
+}
+
+// document.body.addEventListener('click' , high5);
+
+
+ const arr = ['jonas' , 'martha' , 'adam']
+ arr.forEach(high5);
+
+
+
+const greet = function(greeting){
+   return function(name){
+     console.log(`${greeting} ${name}`);
+   }
+}
+
+const greetinghey = greet('hey');
+
+greetinghey('jonas');
+greetinghey('vrund');
+
+
+greet('Hello')('jonas');
+
+
+
+const luft = {
+   airline : 'luft',
+   iataCode: 'LH',
+   booking : [],
+
+   book(flightNum , name) {
+     console.log(` ${name} bookes a seat on ${this.airline}  flight ${this.iataCode}`);
+     this.booking.push({
+      flight: `${this.iataCode}${
+        flightNum , name }`
+      }
+     );
+    },
+};
+
+
+luft.book(239 , 'vrund patel');
+
+
+
+
+// const greet1 = (greeting) => (name) =>  console.log(`${greeting} ${name}`);
+// greet1('Hello')('jonas');
+
+
+
+
+
+
+
+// setting this keyword manually 
+
+
+const ew = {
+  airline : 'ew',
+  iataCode : ' EW',
+  booking : [],
+};
+
+
+const book = luft.book;
+
+book.call(luft , 'ekwj' ,'vrund');
+
+book.call(ew , 'ewebfw' , 'icdw');
+
+
+const bookew = book.bind(ew);
+
+bookew(23 , 'vrund');
+
+
+
+const bookew23 = book.bind(ew, 23 );
+// this says  the first argumen tis already set 
+
+bookew23('nan');
+bookew23('bvweb');
+
+
+
+//apply method 
+
+
+book.apply(luft , ['ckbkw' , 'wdgbiwbv']);
+
+
+console.log(luft.booking);
+
+
+
+luft.planes = 300;
+luft.buyPlane = function() {
+   console.log(this);
+
+
+   this.planes++;
+
+  console.log(this.planes);
+}
+
+
+document.querySelector('.buy').addEventListener('click' , luft.buyPlane.bind(luft));
+
+const addTax = (rate ,value) => value + value * rate;
+console.log(addTax(0.1 ,  200));
+
+const addVAT = addTax.bind(null , 0.23);
+
+console.log(addVAT(100));
+
+
+  
+  function addt(rate){
+     return function addv(value) {
+         return value + value*rate;
+      };
+}
+
+
+
+const final = addt(0.23);
+
+console.log(final(100));
+
+
+
+
+// IIFE
+
+
+(function() {
+   console.log('vrjnd');
+})();
+
+
+(() =>console.log('vrund'))();
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
