@@ -86,9 +86,11 @@ const displayMovements = function(movements) {
 // displayMovements(account1.movements);
 
 
-const calcDisplayBalance = function(movements) {
-   const balance = movements.reduce((acc , mov) => acc + mov , 0);
-      labelBalance.textContent = `${balance} , EUR`
+const calcDisplayBalance = function(acc) {
+  
+  acc.balance = acc.movements.reduce((acc , mov) => acc + mov , 0);
+     
+  labelBalance.textContent = `${acc.balance} , EUR`
   }
 // calcDisplayBalance(account1.movements);
 
@@ -138,6 +140,16 @@ console.log(accounts);
 
 let currentAccount;
 
+const updateUI = function(acc) {
+     //display movements
+     displayMovements(acc.movements);
+     //display balance
+     calcDisplayBalance(acc);
+     //display summery
+     calcDisplaySummary(acc);
+}
+
+
 btnLogin.addEventListener('click' , function(e){
    e.preventDefault();
 
@@ -157,17 +169,28 @@ btnLogin.addEventListener('click' , function(e){
      inputLoginUsername.value = inputLoginPin.value = '';
      inputLoginPin.blur();
    
-     //display movements
-     displayMovements(currentAccount.movements);
-     //display balance
-     calcDisplayBalance(currentAccount.movements);
-     //display summery
-     calcDisplaySummary(currentAccount);
+    updateUI(currentAccount);
      };
 
-   //display ui and welcme message and 
-   
+});
 
+
+btnTransfer.addEventListener('click' , function(e){
+  e.preventDefault();
+  const amount = Number(inputTransferAmount.value);
+  const receiverAcc = accounts.find(acc=> acc.username === inputTransferTo.value);
+  console.log(amount , receiverAcc);
+  inputTransferAmount.value = inputTransferTo.value = '';
+
+if(amount > 0 &&
+  receiverAcc &&
+   currentAccount.balance >= amount &&
+  receiverAcc?.username !== currentAccount.username ){
+   currentAccount.movements.push(-amount);
+   receiverAcc.movements.push(amount);
+   console.log('transfer');
+   updateUI(currentAccount);
+  }
 
 });
 
