@@ -110,7 +110,7 @@ const calcDisplaySummary = function(acc) {
     .filter(mov => mov > 0)
     .map(deposit => (deposit *acc.interestRate) /100)
     .filter((int , i , arr) => {
-      console.log(arr);
+    
       return int >= 1;
     })
     .reduce((acc , int) => acc + int , 0)
@@ -194,6 +194,25 @@ if(amount > 0 &&
 
 });
 
+btnClose.addEventListener('click' , function(e){
+  e.preventDefault();
+  if(inputCloseUsername.value === currentAccount.username && Number(inputClosePin.value) === currentAccount.pin){
+    const index = accounts.findIndex(acc => acc.username === currentAccount.username);
+     console.log(index);
+
+     accounts.splice(index , 1);
+
+     containerApp.style.opacity = 0;
+
+   }
+   inputClosePin.value = inputCloseUsername.value = '';
+
+
+
+
+})
+
+//find index method 
 
 
 
